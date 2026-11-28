@@ -1,6 +1,6 @@
 import {
   PROFILE,
-  METHODOLOGY_PHASES,
+  EVOLUTION_STEPS,
   LIVE_PROJECTS,
   TOOL_GROUPS,
   EXPERIENCE,
@@ -14,274 +14,315 @@ function el(tag, className, text) {
   return node;
 }
 
-function renderFacts() {
-  const container = document.getElementById("facts-strip");
-  if (!container) return;
-  const frag = document.createDocumentFragment();
-  PROFILE.keyFacts.forEach((item) => {
-    const wrap = el("div", "fact-item");
-    wrap.append(el("dt", "", item.value), el("dd", "", item.label));
-    frag.append(wrap);
-  });
-  container.replaceChildren(frag);
+function createAtlasMiniPreview() {
+  const wrap = el("div", "atlas-mini-viz");
+  wrap.innerHTML = `
+    <svg viewBox="0 0 88 44" aria-hidden="true">
+      <rect x="1" y="1" width="86" height="42" rx="4" fill="#FFF7EB" stroke="#E8D5BC" stroke-width="1.5" />
+      <rect x="6" y="7" width="22" height="30" rx="2" fill="#FFEAD5" />
+      <rect x="10" y="23" width="4" height="10" fill="#F97316" />
+      <rect x="16" y="17" width="4" height="16" fill="#F5B700" />
+      <rect x="22" y="12" width="4" height="21" fill="#2F9E68" />
+      <rect x="33" y="7" width="48" height="16" rx="2" fill="#E5F0FF" />
+      <polyline points="37,19 46,14 54,17 65,10 76,13" fill="none" stroke="#3B7DDD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="33" y="26" width="30" height="11" rx="2" fill="#FFF5C8" />
+      <circle cx="75" cy="31" r="5" fill="#F97316" />
+      <path d="M73.5 31.2l1.2 1.2 2.2-2.4" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+    <span>Panel interno reservado · 36 despachos · sin acceso público</span>
+  `;
+  return wrap;
 }
 
-function renderProjects(filter = "all") {
-  const featuredRoot = document.getElementById("projects-featured");
-  const dirRoot = document.getElementById("projects-directory");
-  if (!featuredRoot || !dirRoot) return;
+function renderProjects() {
+  const grid = document.getElementById("projects-grid");
+  if (!grid) return;
+  const frag = document.createDocumentFragment();
 
-  const visible =
-    filter === "all"
-      ? LIVE_PROJECTS
-      : LIVE_PROJECTS.filter((p) => p.category === filter);
-
-  const featured = filter === "all" ? visible.filter((p) => p.featured) : [];
-  const rest = filter === "all" ? visible.filter((p) => !p.featured) : visible;
-
-  const featFrag = document.createDocumentFragment();
-  featured.forEach((p, idx) => {
-    const article = el("article", "featured-row");
-    const num = el("span", "proj-index", String(idx + 1).padStart(2, "0"));
-
-    const body = el("div");
-    const meta = el("div", "proj-meta");
-    meta.append(
-      el("span", "proj-cat", p.categoryLabel),
-      el("span", "", `· ${p.badge}`)
+  LIVE_PROJECTS.forEach((p, idx) => {
+    const isReserved = Boolean(p.reserved || !p.url);
+    const tile = el(
+      isReserved ? "article" : "a",
+      `proj-tile tone-${p.tone}${isReserved ? " proj-reserved" : ""}`
     );
 
-    const title = el("h3", "proj-title", p.name);
-    const sub = el("p", "proj-subtitle", p.subtitle);
+    if (!isReserved) {
+      tile.href = p.url;
+      tile.target = "_blank";
+      tile.rel = "noopener noreferrer";
+      tile.setAttribute("aria-label", `Abrir ${p.name} (${p.displayHost})`);
+    }
 
-    const details = el("div", "proj-details");
-    const whatP = el("p");
-    whatP.append(el("strong", "", "Qué hace"), document.createTextNode(p.what));
-    const solvesP = el("p");
-    solvesP.append(
-      el("strong", "", "Qué resuelve / facilita"),
-      document.createTextNode(p.solves)
+    const top = el("div", "proj-top");
+    top.append(
+      el("span", "proj-cat", p.category),
+      el("span", "proj-num", String(idx + 1).padStart(2, "0"))
     );
-    details.append(whatP, solvesP);
-
-    const tags = el("div", "proj-tags");
-    p.tags.forEach((t) => tags.append(el("span", "", t)));
-
-    body.append(meta, title, sub, details, tags);
-
-    const link = el("a", "proj-link", `Abrir ${p.displayHost} ↗`);
-    link.href = p.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `Abrir ${p.name} en una nueva pestaña`);
-
-    article.append(num, body, link);
-    featFrag.append(article);
-  });
-
-  featuredRoot.replaceChildren(featFrag);
-  featuredRoot.hidden = featured.length === 0;
-
-  const dirFrag = document.createDocumentFragment();
-  const offset = featured.length;
-  rest.forEach((p, idx) => {
-    const article = el("article", "dir-item");
-
-    const top = el("div");
-    const head = el("div", "dir-head");
-    const meta = el("div", "proj-meta");
-    meta.append(
-      el("span", "proj-cat", p.categoryLabel),
-      el("span", "", `· ${p.badge}`)
-    );
-    const num = el("span", "proj-index", String(offset + idx + 1).padStart(2, "0"));
-    head.append(meta, num);
 
     const title = el("h3", "", p.name);
-    const what = el("p", "dir-what", p.what);
-    const solves = el("p", "dir-solves");
-    solves.append(el("strong", "", "Aporte:"), document.createTextNode(p.solves));
-    top.append(head, title, what, solves);
+    const what = el("p", "proj-what", p.what);
 
-    const foot = el("div", "dir-foot");
-    const tags = el("div", "proj-tags");
-    p.tags.forEach((t) => tags.append(el("span", "", t)));
+    const body = el("div");
+    body.append(top, title, what);
 
-    const link = el("a", "proj-link", `Visitar ${p.displayHost} ↗`);
-    link.href = p.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `Visitar ${p.name} en una nueva pestaña`);
+    if (isReserved) {
+      body.append(createAtlasMiniPreview());
+    } else {
+      body.append(el("p", "proj-solves", p.solves));
+    }
 
-    foot.append(tags, link);
-    article.append(top, foot);
-    dirFrag.append(article);
+    const foot = el("div", "proj-foot");
+    foot.append(
+      el("span", "proj-host", p.displayHost),
+      el("span", "proj-arrow", isReserved ? "🔒" : "↗")
+    );
+
+    tile.append(body, foot);
+    frag.append(tile);
   });
 
-  dirRoot.replaceChildren(dirFrag);
+  grid.replaceChildren(frag);
 }
 
-function initFilters() {
-  const bar = document.getElementById("project-filters");
-  if (!bar) return;
-  const buttons = Array.from(bar.querySelectorAll(".filter-btn"));
-  buttons.forEach((btn) => {
+function renderEvolutionTrack() {
+  const nodesRoot = document.getElementById("evo-nodes");
+  const progress = document.getElementById("evo-progress");
+  const runner = document.getElementById("evo-runner");
+  const liveTitle = document.getElementById("evo-live-title");
+  const liveOutcome = document.getElementById("evo-live-outcome");
+  const playBtn = document.getElementById("evo-play-toggle");
+  if (!nodesRoot) return;
+
+  let activeIdx = 0;
+  let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null;
+
+  const buttons = EVOLUTION_STEPS.map((st, idx) => {
+    const btn = el("button", "evo-node");
+    btn.type = "button";
+    btn.append(
+      el("span", "evo-node-num", st.step),
+      el("span", "evo-node-lbl", st.label)
+    );
     btn.addEventListener("click", () => {
-      const value = btn.dataset.filter || "all";
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      renderProjects(value);
+      setStep(idx);
+      if (playing) restartTimer();
     });
+    return btn;
   });
-}
 
-function renderApproachAndTrust() {
-  const phaseRoot = document.getElementById("phase-list");
-  if (phaseRoot) {
-    const frag = document.createDocumentFragment();
-    METHODOLOGY_PHASES.forEach((ph) => {
-      const li = el("li", "phase-item");
-      const num = el("span", "phase-num", ph.step);
-      const copy = el("div");
-      copy.append(el("h3", "", ph.title), el("p", "", ph.detail));
-      li.append(num, copy);
-      frag.append(li);
+  nodesRoot.replaceChildren(...buttons);
+
+  function setStep(idx) {
+    activeIdx = idx;
+    const st = EVOLUTION_STEPS[idx];
+    const pct = ((idx + 0.5) / EVOLUTION_STEPS.length) * 100;
+    if (progress) progress.style.width = `${pct}%`;
+    if (runner) runner.style.left = `${pct}%`;
+    if (liveTitle) liveTitle.textContent = st.title;
+    if (liveOutcome) liveOutcome.textContent = st.outcome;
+
+    buttons.forEach((b, i) => {
+      b.classList.toggle("is-active", i === idx);
+      b.setAttribute("aria-pressed", String(i === idx));
     });
-    phaseRoot.replaceChildren(frag);
   }
 
-  const ts = PROFILE.trustStatement;
-  const eyebrow = document.getElementById("trust-eyebrow");
-  const title = document.getElementById("trust-title");
-  const body = document.getElementById("trust-body");
-  const pillars = document.getElementById("trust-pillars");
-
-  if (eyebrow) eyebrow.textContent = ts.eyebrow;
-  if (title) title.textContent = ts.title;
-  if (body) body.textContent = ts.body;
-  if (pillars) {
-    const frag = document.createDocumentFragment();
-    ts.pillars.forEach((txt) => frag.append(el("li", "", txt)));
-    pillars.replaceChildren(frag);
+  function restartTimer() {
+    clearInterval(timer);
+    if (!playing) return;
+    timer = setInterval(() => {
+      setStep((activeIdx + 1) % EVOLUTION_STEPS.length);
+    }, 3200);
   }
+
+  if (playBtn) {
+    const syncPlayBtn = () => {
+      playBtn.setAttribute("aria-pressed", String(playing));
+      playBtn.textContent = playing ? "❚❚ Auto" : "▶ Seguir";
+    };
+    syncPlayBtn();
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      syncPlayBtn();
+      if (playing) restartTimer();
+      else clearInterval(timer);
+    });
+  }
+
+  setStep(0);
+  restartTimer();
 }
 
-function renderTools() {
-  const root = document.getElementById("tools-matrix");
-  if (!root) return;
+function renderEvolutionBoard() {
+  const board = document.getElementById("evo-board");
+  if (!board) return;
   const frag = document.createDocumentFragment();
-
-  TOOL_GROUPS.forEach((group) => {
-    const section = el("div", "tool-group");
-    const head = el("div", "tool-group-head");
-    head.append(el("h3", "", group.title), el("p", "", group.note));
-
-    const grid = el("div", "tool-items");
-    group.items.forEach((tool) => {
-      const cell = el("div", "tool-cell");
-      const img = el("img", "tool-logo");
-      img.src = tool.logo;
-      img.alt = `Logo de ${tool.name}`;
-      img.width = 26;
-      img.height = 26;
-      img.loading = "lazy";
-      cell.append(img, el("span", "tool-name", tool.name));
-      grid.append(cell);
-    });
-
-    section.append(head, grid);
-    frag.append(section);
+  EVOLUTION_STEPS.forEach((st) => {
+    const box = el("article", `evo-step-box tone-${st.tone}`);
+    const head = el("div", "proj-top");
+    head.append(
+      el("span", "proj-cat", st.label),
+      el("span", "proj-num", st.step)
+    );
+    box.append(
+      head,
+      el("h3", "", st.title),
+      el("p", "", st.desc),
+      el("span", "evo-step-outcome", `Resultado: ${st.outcome}`)
+    );
+    frag.append(box);
   });
-
-  root.replaceChildren(frag);
+  board.replaceChildren(frag);
 }
 
-function renderCareerAndEducation() {
-  const expRoot = document.getElementById("experience-list");
-  if (expRoot) {
-    const frag = document.createDocumentFragment();
-    EXPERIENCE.forEach((item) => {
-      const li = el(
-        "li",
-        item.highlight ? "timeline-item is-current" : "timeline-item"
-      );
-      li.append(
-        el("span", "timeline-period", item.period),
-        el("h4", "", item.role),
-        el("p", "timeline-org", item.org),
-        el("p", "timeline-summary", item.summary)
-      );
-      frag.append(li);
+function renderCareer() {
+  const grid = document.getElementById("career-grid");
+  if (!grid) return;
+  const frag = document.createDocumentFragment();
+  EXPERIENCE.forEach((item) => {
+    const box = el("article", item.current ? "career-item is-current" : "career-item");
+    box.append(
+      el("span", "career-period", item.period),
+      el("h3", "", item.role),
+      el("p", "career-org", item.org),
+      el("p", "career-summary", item.summary)
+    );
+    frag.append(box);
+  });
+  grid.replaceChildren(frag);
+}
+
+function renderEducation() {
+  const grid = document.getElementById("edu-grid");
+  if (!grid) return;
+  const frag = document.createDocumentFragment();
+  EDUCATION_GROUPS.forEach((g) => {
+    const box = el("article", `edu-box tone-${g.tone}`);
+    box.append(el("h3", "", g.group));
+    const ul = el("ul", "edu-list");
+    g.items.forEach((it) => {
+      const li = el("li");
+      li.append(el("strong", "", it.title), el("span", "", it.org));
+      ul.append(li);
     });
-    expRoot.replaceChildren(frag);
+    box.append(ul);
+    frag.append(box);
+  });
+  grid.replaceChildren(frag);
+}
+
+function renderFactsAndTools() {
+  const factsGrid = document.getElementById("facts-grid");
+  if (factsGrid) {
+    const frag = document.createDocumentFragment();
+    PROFILE.keyFacts.forEach((f) => {
+      const box = el("div", "fact-box");
+      box.append(el("dt", "", f.value), el("dd", "", f.label));
+      frag.append(box);
+    });
+    factsGrid.replaceChildren(frag);
   }
 
-  const eduRoot = document.getElementById("education-groups");
-  if (eduRoot) {
+  const toolsRoot = document.getElementById("tools-groups");
+  if (toolsRoot) {
     const frag = document.createDocumentFragment();
-    EDUCATION_GROUPS.forEach((g) => {
-      const block = el("div", "edu-block");
-      block.append(el("h4", "", g.group));
-      const ul = el("ul", "edu-list");
-      g.items.forEach((it) => {
-        const li = el("li");
-        li.append(
-          el("span", "edu-title", it.title),
-          el("span", "edu-meta", `${it.org} · ${it.year}`)
-        );
-        ul.append(li);
+    TOOL_GROUPS.forEach((group) => {
+      const wrap = el("div", "tool-group");
+      wrap.append(el("h3", "", group.title));
+      const chips = el("div", "tool-chips");
+      group.items.forEach((tool) => {
+        const chip = el("div", "tool-chip");
+        const img = el("img");
+        img.src = tool.logo;
+        img.alt = tool.name;
+        img.width = 18;
+        img.height = 18;
+        img.loading = "lazy";
+        chip.append(img, el("span", "", tool.name));
+        chips.append(chip);
       });
-      block.append(ul);
-      frag.append(block);
+      wrap.append(chips);
+      frag.append(wrap);
     });
-    eduRoot.replaceChildren(frag);
+    toolsRoot.replaceChildren(frag);
   }
 }
 
-function initHeaderMenu() {
-  const toggle = document.getElementById("menu-toggle");
-  const nav = document.getElementById("site-nav");
-  if (!toggle || !nav) return;
+function initMiniTabs() {
+  const tabBar = document.getElementById("mini-tabs");
+  const hint = document.getElementById("stage-hint");
+  if (!tabBar) return;
 
-  const setOpen = (open) => {
-    nav.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Cerrar" : "Menú";
+  const hints = {
+    soluciones: "8 enlaces web verificados · 1 sistema interno reservado",
+    evolucion: "Fases conceptuales con IA aplicada y sin licencias innecesarias",
+    trayectoria: "Más de 15 años en gestión pública, procesos y mejora continua",
+    formacion: "Cursos y certificaciones actualizadas 2024–2026",
   };
 
-  toggle.addEventListener("click", () => {
-    const isOpen = nav.classList.contains("is-open");
-    setOpen(!isOpen);
-  });
-
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setOpen(false));
+  const tabs = Array.from(tabBar.querySelectorAll(".mini-tab"));
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+        const panel = document.getElementById(`panel-${t.dataset.tab}`);
+        if (panel) {
+          panel.hidden = !active;
+          panel.classList.toggle("is-active", active);
+        }
+      });
+      if (hint && hints[target]) hint.textContent = hints[target];
+    });
   });
 }
 
-function initCopyEmail() {
-  const btn = document.getElementById("copy-email-btn");
-  const feedback = document.getElementById("copy-feedback");
-  if (!btn || !feedback) return;
+function initThemeAndCopy() {
+  const toggle = document.getElementById("theme-toggle");
+  const saved = localStorage.getItem("cv-theme");
+  let mode = saved === "dark" ? "dark" : "light";
 
-  btn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      feedback.textContent = `Correo copiado: ${PROFILE.email}`;
-    } catch {
-      feedback.textContent = `Correo: ${PROFILE.email}`;
+  const apply = () => {
+    document.documentElement.dataset.theme = mode;
+    localStorage.setItem("cv-theme", mode);
+    if (toggle) {
+      toggle.textContent = mode === "dark" ? "☀ Claro" : "☾ Oscuro";
     }
-  });
+  };
+  apply();
+
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      mode = mode === "dark" ? "light" : "dark";
+      apply();
+    });
+  }
+
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyLbl = document.getElementById("copy-email-label");
+  if (copyBtn && copyLbl) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PROFILE.email);
+        copyLbl.textContent = "Correo copiado ✓";
+        setTimeout(() => {
+          copyLbl.textContent = PROFILE.email;
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${PROFILE.email}`;
+      }
+    });
+  }
 }
 
-renderFacts();
-renderProjects("all");
-initFilters();
-renderApproachAndTrust();
-renderTools();
-renderCareerAndEducation();
-initHeaderMenu();
-initCopyEmail();
+renderProjects();
+renderEvolutionTrack();
+renderEvolutionBoard();
+renderCareer();
+renderEducation();
+renderFactsAndTools();
+initMiniTabs();
+initThemeAndCopy();

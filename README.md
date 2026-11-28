@@ -1,21 +1,21 @@
-# CV · Oscar Pierre Reyes Briones
+# CV Web · Oscar Pierre Reyes Briones
 
-CV interactivo responsive — diseño "Bauhaus Color Block" con bloques asimétricos, paleta ivory + navy + arcilla + mostaza, dark mode e íconos reales del stack.
+Portafolio y CV interactivo en formato **canvas único sin scroll** (desktop) y totalmente responsive en móvil, diseñado para mostrar cómo transformar ideas y procesos en soluciones rápidas, medibles y con inteligencia artificial aplicada.
 
-**Publicado vía GitHub Pages desde la rama `main`.**
+## Estructura unificada
 
-## Estructura
+- `index.html` — Punto de entrada del canvas web.
+- `assets/styles.css` — Paleta pastel lúdica (crema, naranja, amarillo y acentos suaves) y diseño responsive.
+- `assets/data.js` — Información actualizada del CV, 8 soluciones web activas + ATLAS (sistema interno reservado sin enlace) y certificaciones 2024–2026.
+- `assets/app.js` — Navegación por mini-tabs internos y barra interactiva de evolución.
+- `assets/logos/` — Logos SVG reales de herramientas de IA, datos, nube y sistemas del Estado.
+- `assets/pierre.png` — Retrato profesional.
+- `DESIGN.md` — Especificación de dirección visual y tokens.
 
+## Visualización local
+
+```bash
+python -m http.server 8765
 ```
-index.html                  · entry point responsive + estilos globales
-variants/
-  shared.jsx                · CV_DATA + Icon helper
-  tool-icons.jsx            · íconos SVG del stack (Power BI, Excel, SQL, …)
-  C-bauhaus.jsx             · componente principal del CV + dark mode
-assets/
-  pierre.png                · retrato
-```
 
-## Proyecto destacado
-
-[NormaFlow AI](https://oprbguitar.github.io/Experiments/) — asistencia con IA para documentos técnicos del sector público (TDR · EETT · SST · Bases).
+Abrir `http://127.0.0.1:8765/` en el navegador. El despliegue a GitHub Pages se ejecuta automáticamente al hacer `push` a `main`.
