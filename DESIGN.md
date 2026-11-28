@@ -29,3 +29,8 @@
 - `assets/app.js` — Mini-tabs internos, recorrido lúdico interactivo y renderizado modular.
 - `assets/logos/` — 23 logos SVG reales de herramientas de IA, analítica, nube y sistemas del Estado.
 - `assets/pierre.png` — Retrato profesional.
+
+## 4. Actualización nov 2026 — densidad sin huecos
+- **Flujos IA + Datos (9):** diagrama vertical *Entra → 5 estados → Sale*; cada estado describe cómo funciona según el README del repositorio (stack, versión, evidencia) y un paquete animado recorre la línea.
+- **Evolución:** Gantt 2009 → 2026 con cargos y competencias, cursor del año activo y ficha del hito (reemplaza las 12 filas grandes).
+- **Rails:** sin barras de progreso decorativas; panel de reserva compacto y mapa de actividad real de GitHub (contributionCalendar) que ocupa el espacio libre.

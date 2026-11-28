@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Oscar Pierre Reyes Briones · Ingeniería Industrial, Gestión por Procesos e IA Aplicada. Canvas interactivo con soluciones web, flujos de datos y trayectoria."
+      content="Oscar Pierre Reyes Briones · Ingeniería Industrial, gestión por procesos e IA aplicada. Soluciones web, flujos de datos y trayectoria en un solo canvas."
     />
     <title>Oscar Pierre Reyes Briones · Procesos, Datos e IA Aplicada</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -24,230 +24,128 @@
           <span class="brand-badge">OP·RB</span>
           <div class="brand-meta">
             <strong>Oscar Pierre Reyes Briones</strong>
-            <span>Procesos + IA Aplicada · <b>Lima, Perú</b></span>
+            <span>Transformo ideas y procesos en soluciones medibles con IA · <b>Lima, Perú</b></span>
           </div>
         </div>
-
-        <nav class="top-actions" aria-label="Acciones rápidas">
-          <button type="button" class="action-btn action-soft" id="copy-email-btn" title="Copiar correo">
-            <span aria-hidden="true">✉</span>
-            <span id="copy-email-label">peru.labs.pe@gmail.com</span>
+        <nav class="top-actions" aria-label="Contacto">
+          <button type="button" class="action-btn" id="copy-email-btn" title="Copiar correo">
+            <span aria-hidden="true">✉</span> <span id="copy-email-label">peru.labs.pe@gmail.com</span>
           </button>
-          <a
-            class="action-btn action-soft"
-            href="https://linkedin.com/in/sr-reyes-briones"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="action-btn" href="https://linkedin.com/in/sr-reyes-briones" target="_blank" rel="noopener noreferrer">
             LinkedIn <span aria-hidden="true">↗</span>
           </a>
-          <button
-            type="button"
-            class="action-btn action-theme"
-            id="theme-toggle"
-            aria-label="Cambiar modo de color"
-          >
-            ☾ Oscuro
-          </button>
+          <button type="button" class="action-btn action-theme" id="theme-toggle" aria-label="Cambiar modo de color">☾ Oscuro</button>
         </nav>
       </header>
 
-      <aside class="left-rail" aria-label="Perfil profesional y compromiso">
+      <aside class="left-rail" aria-label="Perfil">
         <section class="panel profile-panel">
           <div class="portrait-wrap">
-            <img
-              src="assets/pierre.png"
-              alt="Retrato profesional de Oscar Pierre Reyes Briones"
-              width="320"
-              height="200"
-            />
+            <img src="assets/pierre.png" alt="Retrato profesional de Oscar Pierre Reyes Briones" width="320" height="180" />
             <span class="portrait-tag">Ing. Industrial · 2025</span>
           </div>
           <div class="profile-body">
             <h1>Oscar <span>Pierre</span></h1>
-            <p class="profile-role">Transformación de procesos e IA aplicada</p>
+            <p class="profile-role">Procesos · Datos · IA aplicada</p>
             <p class="profile-summary">
-              Más de 15 años convirtiendo ideas y procesos complejos en soluciones rápidas, medibles
-              y sin licencias costosas.
+              15+ años en gestión pública y privada. Diseño flujos rápidos y medibles con IA, sin licencias innecesarias.
             </p>
-            <ul class="focus-pills" id="focus-pills" aria-label="Enfoque principal"></ul>
           </div>
+        </section>
+
+        <section class="panel facts-panel" aria-label="Impacto en cifras">
+          <dl class="facts-grid" id="facts-grid"></dl>
         </section>
 
         <section class="panel trust-panel" aria-labelledby="trust-heading">
           <div class="trust-head">
             <span class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M12 3l7 3v5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6l7-3z" />
                 <path d="M9.5 12.2l1.8 1.8 3.5-3.8" />
               </svg>
             </span>
             <h2 id="trust-heading">Reserva y compromiso</h2>
           </div>
-          <p>
-            Labor continua en la <strong>OCE-FEDTID</strong> (coordinación de 36 despachos fiscales
-            a nivel nacional): manejo responsable de información reservada, estatutos internos y
-            estándares <strong>ISO 42001</strong> e <strong>ISO 27001</strong>.
+          <p class="trust-text">
+            En la <strong>OCE-FEDTID</strong> —que coordina 36 despachos fiscales a nivel nacional— manejo información
+            reservada y estatutos internos de forma continua, incluido el sustento de operativos reservados.
           </p>
+          <ul class="trust-pillars" id="trust-pillars"></ul>
+          <div class="partners">
+            <span class="mini-label">Articulo con</span>
+            <div class="partner-chips" id="partner-chips"></div>
+          </div>
+        </section>
+
+        <section class="panel activity-panel" aria-labelledby="activity-heading">
+          <div class="activity-head">
+            <h2 class="rail-title" id="activity-heading">Actividad en GitHub</h2>
+            <span class="activity-range" id="activity-range"></span>
+          </div>
+          <div class="activity-stats" id="activity-stats"></div>
+          <div class="heatmap" id="heatmap" role="img"></div>
         </section>
       </aside>
 
       <main class="main-stage" id="contenido">
-        <!-- RECORRIDO LÚDICO INTERACTIVO DE EVOLUCIÓN -->
-        <section class="evo-banner" aria-label="Ruta interactiva de transformación">
-          <div class="evo-top">
-            <div class="evo-headline">
-              <span class="evo-pill"><i class="live-dot" aria-hidden="true"></i> Flujo en acción</span>
-              <strong id="evo-live-title">Diagnóstico del proceso real</strong>
-              <span id="evo-live-outcome" class="evo-outcome">Diagnóstico claro en horas</span>
-            </div>
-            <button
-              type="button"
-              class="evo-play-btn"
-              id="evo-play-toggle"
-              aria-pressed="true"
-              title="Pausar o reanudar recorrido automático"
-            >
-              ❚❚ Auto
-            </button>
-          </div>
-
-          <div class="evo-track" id="evo-track" role="group" aria-label="Fases de evolución">
-            <div class="evo-rail" aria-hidden="true">
-              <div class="evo-progress" id="evo-progress"></div>
-              <span class="evo-runner" id="evo-runner"></span>
-            </div>
-            <div class="evo-nodes" id="evo-nodes"></div>
-          </div>
-        </section>
-
-        <!-- MINI-TABS INTERNOS (5 VISTAS EN CANVAS SIN SCROLL) -->
         <div class="stage-tabs-bar">
-          <div class="mini-tabs" role="tablist" aria-label="Vistas del portafolio" id="mini-tabs">
-            <button
-              type="button"
-              class="mini-tab is-active"
-              role="tab"
-              aria-selected="true"
-              aria-controls="panel-soluciones"
-              data-tab="soluciones"
-            >
-              Soluciones <b>9+</b>
-            </button>
-            <button
-              type="button"
-              class="mini-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-flujos"
-              data-tab="flujos"
-            >
-              Flujos IA + Datos <b>6</b>
-            </button>
-            <button
-              type="button"
-              class="mini-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-evolucion"
-              data-tab="evolucion"
-            >
-              Evolución
-            </button>
-            <button
-              type="button"
-              class="mini-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-trayectoria"
-              data-tab="trayectoria"
-            >
-              Trayectoria
-            </button>
-            <button
-              type="button"
-              class="mini-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-formacion"
-              data-tab="formacion"
-            >
-              Formación
-            </button>
+          <div class="mini-tabs" role="tablist" aria-label="Vistas" id="mini-tabs">
+            <button type="button" class="mini-tab is-active" role="tab" aria-selected="true" aria-controls="panel-soluciones" data-tab="soluciones">Soluciones <b>12</b></button>
+            <button type="button" class="mini-tab" role="tab" aria-selected="false" aria-controls="panel-flujos" data-tab="flujos">Flujos IA + Datos <b>9</b></button>
+            <button type="button" class="mini-tab" role="tab" aria-selected="false" aria-controls="panel-evolucion" data-tab="evolucion">Evolución</button>
+            <button type="button" class="mini-tab" role="tab" aria-selected="false" aria-controls="panel-trayectoria" data-tab="trayectoria">Trayectoria</button>
+            <button type="button" class="mini-tab" role="tab" aria-selected="false" aria-controls="panel-formacion" data-tab="formacion">Formación</button>
           </div>
-          <span class="stage-hint" id="stage-hint">8 enlaces web + 1 sistema interno reservado</span>
+          <span class="stage-hint" id="stage-hint">8 enlaces web · 1 sistema interno reservado · 3 visores más</span>
         </div>
 
-        <!-- PANEL 1: SOLUCIONES (3x3 + BARRA EXTRA) -->
-        <section
-          class="stage-panel is-active"
-          id="panel-soluciones"
-          role="tabpanel"
-          aria-label="Soluciones web y sistema interno"
-        >
+        <section class="stage-panel is-active" id="panel-soluciones" role="tabpanel" aria-label="Soluciones">
           <div class="projects-grid" id="projects-grid"></div>
-          <div class="extra-links-bar" id="extra-links-bar" aria-label="Otros visores activos"></div>
+          <div class="extra-links-bar" id="extra-links-bar"></div>
         </section>
 
-        <!-- PANEL 2: FLUJOS INTERACTIVOS DE DATOS Y DECISIÓN -->
-        <section
-          class="stage-panel"
-          id="panel-flujos"
-          role="tabpanel"
-          aria-label="Cómo se construyen los flujos de datos"
-          hidden
-        >
-          <div class="flow-selector" id="flow-selector" role="group" aria-label="Elegir caso de flujo"></div>
-          <div class="flow-stage" id="flow-stage"></div>
-        </section>
-
-        <!-- PANEL 3: EVOLUCIÓN Y MÉTODO -->
-        <section
-          class="stage-panel"
-          id="panel-evolucion"
-          role="tabpanel"
-          aria-label="Evolución y método de trabajo"
-          hidden
-        >
-          <div class="evo-board" id="evo-board"></div>
-          <div class="evo-gov-strip">
-            <strong>Estándar de gobierno y reserva:</strong>
-            <span>Supervisión humana · ISO/IEC 42001:2023 (IA) · ISO 27001:2022 · Trazabilidad documental en 36 despachos.</span>
+        <section class="stage-panel flow-panel" id="panel-flujos" role="tabpanel" aria-label="Flujos de datos" hidden>
+          <div class="flow-chips" id="flow-chips" role="group" aria-label="Elegir proyecto"></div>
+          <div class="flow-head" id="flow-head"></div>
+          <div class="flow-diagram" id="flow-diagram">
+            <div class="flow-sources" id="flow-sources"></div>
+            <ol class="flow-steps" id="flow-steps"></ol>
+            <div class="flow-out" id="flow-out"></div>
           </div>
         </section>
 
-        <!-- PANEL 4: TRAYECTORIA -->
-        <section
-          class="stage-panel"
-          id="panel-trayectoria"
-          role="tabpanel"
-          aria-label="Trayectoria profesional"
-          hidden
-        >
+        <section class="stage-panel evo-panel" id="panel-evolucion" role="tabpanel" aria-label="Evolución" hidden>
+          <div class="method-strip" id="method-strip"></div>
+          <div class="gantt" id="gantt" role="img" aria-label="Línea de tiempo de cargos y competencias 2009 a 2026"></div>
+          <div class="evo-foot">
+            <div class="ms-card" id="ms-card" aria-live="polite"></div>
+            <div class="evo-stats" id="evo-stats"></div>
+          </div>
+        </section>
+
+        <section class="stage-panel" id="panel-trayectoria" role="tabpanel" aria-label="Trayectoria" hidden>
           <div class="career-grid" id="career-grid"></div>
         </section>
 
-        <!-- PANEL 5: FORMACIÓN ACTUALIZADA -->
-        <section
-          class="stage-panel"
-          id="panel-formacion"
-          role="tabpanel"
-          aria-label="Formación y certificaciones"
-          hidden
-        >
+        <section class="stage-panel" id="panel-formacion" role="tabpanel" aria-label="Formación" hidden>
           <div class="edu-grid" id="edu-grid"></div>
         </section>
       </main>
 
-      <aside class="right-rail" aria-label="Indicadores y herramientas">
-        <section class="panel facts-panel">
-          <h2 class="rail-title">Impacto en cifras</h2>
-          <dl class="facts-grid" id="facts-grid"></dl>
-        </section>
-
+      <aside class="right-rail" aria-label="Herramientas y novedades">
         <section class="panel tools-panel">
           <h2 class="rail-title">Herramientas que uso</h2>
           <div class="tools-groups" id="tools-groups"></div>
+          <div class="state-row">
+            <span class="mini-label">Sistemas del Estado</span>
+            <div class="state-chips" id="state-chips"></div>
+          </div>
+        </section>
+
+        <section class="panel updates-panel" aria-labelledby="updates-heading">
+          <h2 class="rail-title" id="updates-heading"><i class="live-dot" aria-hidden="true"></i> En movimiento · repositorios</h2>
+          <ul class="updates-list" id="updates-list"></ul>
         </section>
       </aside>
     </div>
