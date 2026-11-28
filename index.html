@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Oscar Pierre Reyes Briones · Ingeniería Industrial, Gestión por Procesos e IA Aplicada. Canvas interactivo con soluciones web y trayectoria."
+      content="Oscar Pierre Reyes Briones · Ingeniería Industrial, Gestión por Procesos e IA Aplicada. Canvas interactivo con soluciones web, flujos de datos y trayectoria."
     />
     <title>Oscar Pierre Reyes Briones · Procesos, Datos e IA Aplicada</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -58,25 +58,26 @@
             <img
               src="assets/pierre.png"
               alt="Retrato profesional de Oscar Pierre Reyes Briones"
-              width="480"
-              height="480"
+              width="320"
+              height="200"
             />
-            <span class="portrait-tag">Bachiller Ing. Industrial</span>
+            <span class="portrait-tag">Ing. Industrial · 2025</span>
           </div>
           <div class="profile-body">
             <h1>Oscar <span>Pierre</span></h1>
             <p class="profile-role">Transformación de procesos e IA aplicada</p>
             <p class="profile-summary">
               Más de 15 años convirtiendo ideas y procesos complejos en soluciones rápidas, medibles
-              y sin licencias innecesarias.
+              y sin licencias costosas.
             </p>
+            <ul class="focus-pills" id="focus-pills" aria-label="Enfoque principal"></ul>
           </div>
         </section>
 
         <section class="panel trust-panel" aria-labelledby="trust-heading">
           <div class="trust-head">
             <span class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M12 3l7 3v5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6l7-3z" />
                 <path d="M9.5 12.2l1.8 1.8 3.5-3.8" />
               </svg>
@@ -96,8 +97,8 @@
         <section class="evo-banner" aria-label="Ruta interactiva de transformación">
           <div class="evo-top">
             <div class="evo-headline">
-              <span class="evo-pill">Flujo en acción</span>
-              <strong id="evo-live-title">Entender el proceso real</strong>
+              <span class="evo-pill"><i class="live-dot" aria-hidden="true"></i> Flujo en acción</span>
+              <strong id="evo-live-title">Diagnóstico del proceso real</strong>
               <span id="evo-live-outcome" class="evo-outcome">Diagnóstico claro en horas</span>
             </div>
             <button
@@ -120,7 +121,7 @@
           </div>
         </section>
 
-        <!-- MINI-TABS INTERNOS (SIN SCROLL DE PÁGINA) -->
+        <!-- MINI-TABS INTERNOS (5 VISTAS EN CANVAS SIN SCROLL) -->
         <div class="stage-tabs-bar">
           <div class="mini-tabs" role="tablist" aria-label="Vistas del portafolio" id="mini-tabs">
             <button
@@ -131,7 +132,17 @@
               aria-controls="panel-soluciones"
               data-tab="soluciones"
             >
-              Soluciones <b>9</b>
+              Soluciones <b>9+</b>
+            </button>
+            <button
+              type="button"
+              class="mini-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-flujos"
+              data-tab="flujos"
+            >
+              Flujos IA + Datos <b>6</b>
             </button>
             <button
               type="button"
@@ -164,10 +175,10 @@
               Formación
             </button>
           </div>
-          <span class="stage-hint" id="stage-hint">8 enlaces web verificados · 1 sistema interno reservado</span>
+          <span class="stage-hint" id="stage-hint">8 enlaces web + 1 sistema interno reservado</span>
         </div>
 
-        <!-- PANEL 1: SOLUCIONES (3x3 EN CANVAS) -->
+        <!-- PANEL 1: SOLUCIONES (3x3 + BARRA EXTRA) -->
         <section
           class="stage-panel is-active"
           id="panel-soluciones"
@@ -175,9 +186,22 @@
           aria-label="Soluciones web y sistema interno"
         >
           <div class="projects-grid" id="projects-grid"></div>
+          <div class="extra-links-bar" id="extra-links-bar" aria-label="Otros visores activos"></div>
         </section>
 
-        <!-- PANEL 2: EVOLUCIÓN Y MÉTODO -->
+        <!-- PANEL 2: FLUJOS INTERACTIVOS DE DATOS Y DECISIÓN -->
+        <section
+          class="stage-panel"
+          id="panel-flujos"
+          role="tabpanel"
+          aria-label="Cómo se construyen los flujos de datos"
+          hidden
+        >
+          <div class="flow-selector" id="flow-selector" role="group" aria-label="Elegir caso de flujo"></div>
+          <div class="flow-stage" id="flow-stage"></div>
+        </section>
+
+        <!-- PANEL 3: EVOLUCIÓN Y MÉTODO -->
         <section
           class="stage-panel"
           id="panel-evolucion"
@@ -186,9 +210,13 @@
           hidden
         >
           <div class="evo-board" id="evo-board"></div>
+          <div class="evo-gov-strip">
+            <strong>Estándar de gobierno y reserva:</strong>
+            <span>Supervisión humana · ISO/IEC 42001:2023 (IA) · ISO 27001:2022 · Trazabilidad documental en 36 despachos.</span>
+          </div>
         </section>
 
-        <!-- PANEL 3: TRAYECTORIA -->
+        <!-- PANEL 4: TRAYECTORIA -->
         <section
           class="stage-panel"
           id="panel-trayectoria"
@@ -199,7 +227,7 @@
           <div class="career-grid" id="career-grid"></div>
         </section>
 
-        <!-- PANEL 4: FORMACIÓN ACTUALIZADA -->
+        <!-- PANEL 5: FORMACIÓN ACTUALIZADA -->
         <section
           class="stage-panel"
           id="panel-formacion"
